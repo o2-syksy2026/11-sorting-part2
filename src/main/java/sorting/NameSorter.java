@@ -133,7 +133,9 @@ public class NameSorter {
      * @param j     toinen indeksi
      */
     public static void swap(String[] names, int i, int j) {
-        // TODO: vaihda names[i] ja names[j] keskenään.
+        String held = names[i];
+        names[i] = names[j];
+        names[j] = held;
     }
 
     /**
@@ -150,9 +152,13 @@ public class NameSorter {
      * @return pienimmän nimen indeksi, vähintään {@code from}
      */
     public static int findMinIndex(String[] names, int from) {
-        // TODO: palauta pienimmän nimen indeksi väliltä from ... loppuun.
-        // Käytä compare-metodia. Jos useampi nimi on yhtä pieni, palauta ensimmäinen.
-        return from;
+        int min = from;
+        for (int index = from + 1; index < names.length; index++) {
+            if (compare(names[index], names[min]) < 0) {
+                min = index;
+            }
+        }
+        return min;
     }
 
     /**
@@ -168,9 +174,10 @@ public class NameSorter {
      * @param names järjestettävä taulukko; tulos kirjoitetaan samaan taulukkoon
      */
     public static void selectionSort(String[] names) {
-        // TODO: järjestä taulukko valintalajittelulla.
-        // Etsi jakson pienin findMinIndex-metodilla ja vaihda se jakson alkuun
-        // swap-metodilla. Jakso alkaa indeksistä 0 ja lyhenee joka kierroksella.
+        for (int start = 0; start < names.length - 1; start++) {
+            int min = findMinIndex(names, start);
+            swap(names, start, min);
+        }
     }
 
     /**
@@ -192,10 +199,13 @@ public class NameSorter {
      * @param index kohta, josta seuraava nimi poimitaan; vähintään 1
      */
     public static void insertionStep(String[] names, int index) {
-        // TODO: liitä names[index] järjestettyyn alkuosaan names[0 .. index - 1].
-        // Pidä poimittu nimi muuttujassa. Siirrä suuremmat nimet yhden paikan
-        // oikealle ja kirjoita poimittu nimi vapaaseen paikkaan.
-        // Älä jätä taulukkoon null-arvoa, äläkä siirrä kohdan index jälkeisiä nimiä.
+        String key = names[index];
+        int gap = index;
+        while (gap > 0 && compare(names[gap - 1], key) > 0) {
+            names[gap] = names[gap - 1];
+            gap--;
+        }
+        names[gap] = key;
     }
 
     /**
@@ -210,7 +220,8 @@ public class NameSorter {
      * @param names järjestettävä taulukko; tulos kirjoitetaan samaan taulukkoon
      */
     public static void insertionSort(String[] names) {
-        // TODO: järjestä taulukko lisäyslajittelulla.
-        // Käy indeksit 1 ... loppuun ja kutsu jokaiselle insertionStep.
+        for (int index = 1; index < names.length; index++) {
+            insertionStep(names, index);
+        }
     }
 }
